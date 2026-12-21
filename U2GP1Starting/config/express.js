@@ -8,10 +8,10 @@ const methodOverride = require('method-override');
 const session = require('express-session');
 
 // Define the Express configuration method
-module.exports = function() {
+module.exports = function () {
 	// Create a new Express application instance
 	const app = express();
-
+	
 	// Use the 'NDOE_ENV' variable to activate the 'morgan' logger or 'compress' middleware
 	if (process.env.NODE_ENV === 'development') {
 		app.use(morgan('dev'));
@@ -39,6 +39,9 @@ module.exports = function() {
 
 	// Load the 'index' routing file
 	require('../app/routes/index.server.routes.js')(app);
+
+	// Load the user routing file used for http REST requests.
+	require('../app/routes/user.server.routes.js')(app);
 
 	// Configure static file serving
 	app.use(express.static('./public'));
